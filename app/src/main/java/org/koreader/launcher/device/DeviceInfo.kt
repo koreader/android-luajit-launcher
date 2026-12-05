@@ -77,6 +77,7 @@ object DeviceInfo {
         MEEBOOK_M6C,
         MEEBOOK_M7,
         MEEBOOK_P6,
+        MEEBOOK_S6,
         MOBISCRIBE_WAVE,
         MOAAN_MIX7,
         MOAAN_W7,
@@ -89,6 +90,7 @@ object DeviceInfo {
         OBOOK_P10D,
         OBOOK_P78D,
         ONYX_C67,
+        ONYX_C69HD,
         ONYX_DARWIN5,
         ONYX_DARWIN7,
         ONYX_DARWIN9,
@@ -112,7 +114,9 @@ object DeviceInfo {
         ONYX_LOMONOSOV,
         ONYX_MAGICBOOK,
         ONYX_MAX,
+        ONYX_MAX_LUMI,
         ONYX_MAX2_PRO,
+        ONYX_MINI_C,
         ONYX_MONTECRISTO3,
         ONYX_NOTE,
         ONYX_NOTE3,
@@ -141,6 +145,7 @@ object DeviceInfo {
         ONYX_PALMA2,
         ONYX_PALMA2_PRO,
         ONYX_POKE2,
+        ONYX_POKE2_COLOR,
         ONYX_POKE3,
         ONYX_POKE4,
         ONYX_POKE5,
@@ -377,6 +382,10 @@ object DeviceInfo {
             MANUFACTURER == "haoqing" && MODEL == "p6"
             -> Id.MEEBOOK_P6
 
+            // Meebook S6
+            MANUFACTURER == "haoqing" && MODEL == "s6"
+            -> Id.MEEBOOK_S6
+
             // Mobiscribe Wave
             BRAND == "allwinner" && MODEL == "wave" && DEVICE == "e70p24_android"
             -> Id.MOBISCRIBE_WAVE
@@ -429,6 +438,10 @@ object DeviceInfo {
             && (PRODUCT.startsWith("c67") || MODEL == "rk30sdk")
             && DEVICE.startsWith("c67")
             -> Id.ONYX_C67
+
+            // Onyx C69HD Carta
+            MANUFACTURER == "onyx" && PRODUCT == "c69_m_star"
+            -> Id.ONYX_C69HD
 
             // ONYX DARWIN 5
             MANUFACTURER == "onyx"
@@ -529,6 +542,10 @@ object DeviceInfo {
             MANUFACTURER == "onyx" && PRODUCT == "max" && DEVICE == "max"
             -> Id.ONYX_MAX
 
+            // Onyx Max Lumi
+            MANUFACTURER == "onyx" && PRODUCT == "epslite2c09"
+            -> Id.ONYX_MAX_LUMI
+
             // Onyx Max2 Pro
             MANUFACTURER == "onyx" && PRODUCT == "max2pro" && DEVICE == "max2pro"
             -> Id.ONYX_MAX2_PRO
@@ -537,9 +554,9 @@ object DeviceInfo {
             MANUFACTURER == "onyx" && PRODUCT == "mc_kepler_c" && DEVICE == "mc_kepler_c"
             -> Id.ONYX_MONTECRISTO3
 
-            // Onyx Robinson Crusoe 2 (RK3026, same platform as Montecristo 3)
-            MANUFACTURER == "onyx" && PRODUCT == "mc_kepler_r2" && DEVICE == "mc_kepler_r2"
-            -> Id.ONYX_ROBINSON_CRUSOE2
+            // Onyx Boox Note Mini C
+            MANUFACTURER == "onyx" && PRODUCT == "noteminic"
+            -> Id.ONYX_MINI_C
 
             // Onyx Note
             MANUFACTURER == "onyx" && PRODUCT == "note" && DEVICE == "note"
@@ -649,6 +666,10 @@ object DeviceInfo {
             MANUFACTURER == "onyx" && PRODUCT == "poke2"
             -> Id.ONYX_POKE2
 
+            // Onyx Poke 2 Color
+            MANUFACTURER == "onyx" && PRODUCT == "poke2color"
+            -> Id.ONYX_POKE2_COLOR
+
             // Onyx Poke 3
             MANUFACTURER == "onyx" && PRODUCT == "poke3" && DEVICE == "poke3"
             -> Id.ONYX_POKE3
@@ -676,6 +697,10 @@ object DeviceInfo {
             // Onyx Poke Pro
             MANUFACTURER == "onyx" && PRODUCT == "poke_pro"
             -> Id.ONYX_POKE_PRO
+
+            // Onyx Robinson Crusoe 2 (RK3026, same platform as Montecristo 3)
+            MANUFACTURER == "onyx" && PRODUCT == "mc_kepler_r2" && DEVICE == "mc_kepler_r2"
+            -> Id.ONYX_ROBINSON_CRUSOE2
 
             // Onyx Tab Ultra
             MANUFACTURER == "onyx" && MODEL == "tabultra"
@@ -816,12 +841,14 @@ object DeviceInfo {
             Id.ONYX_GO_COLOR7,
             Id.ONYX_GO7GEN2,
             Id.ONYX_LEAF5C,
+            Id.ONYX_MINI_C,
             Id.ONYX_NOVA3_COLOR,
             Id.ONYX_NOVA_AIR_C,
             Id.ONYX_NOTE_AIR_3C,
             Id.ONYX_NOTE_AIR_4C,
             Id.ONYX_NOTE_AIR_5C,
             Id.ONYX_PALMA2_PRO,
+            Id.ONYX_POKE2_COLOR,
             Id.ONYX_TAB_ULTRA_C,
             Id.ONYX_TAB_ULTRA_C_PRO,
             Id.ONYX_TAB_X_C,

@@ -66,6 +66,7 @@ object LightsFactory {
                 DeviceInfo.Id.ONYX_FAUST3,
                 DeviceInfo.Id.ONYX_KON_TIKI2,
                 DeviceInfo.Id.ONYX_LOMONOSOV,
+                DeviceInfo.Id.ONYX_MAX_LUMI,
                 DeviceInfo.Id.ONYX_NOTE3,
                 DeviceInfo.Id.ONYX_NOTE_AIR,
                 DeviceInfo.Id.ONYX_NOTE_PRO,
@@ -89,6 +90,7 @@ object LightsFactory {
                 DeviceInfo.Id.ONYX_NOVA2,
                 DeviceInfo.Id.ONYX_NOVA_AIR_2,
                 DeviceInfo.Id.ONYX_NOVA_AIR_C,
+                DeviceInfo.Id.ONYX_POKE2_COLOR,
                 DeviceInfo.Id.ONYX_POKE4,
                 DeviceInfo.Id.ONYX_POKE4LITE,
                 DeviceInfo.Id.ONYX_TAB_ULTRA,
@@ -119,6 +121,7 @@ object LightsFactory {
                 }
                 DeviceInfo.Id.CREMA_0660L,
                 DeviceInfo.Id.HISENSE_TOUCH_LITE,
+                DeviceInfo.Id.MEEBOOK_S6,
                 DeviceInfo.Id.TOLINO_PAGE2,
                 -> {
                     logController("TolinoNTXNoWarmth")

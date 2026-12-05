@@ -33,6 +33,7 @@ object EPDFactory {
                 DeviceInfo.Id.INKBOOK,
                 DeviceInfo.Id.INKBOOKFOCUS,
                 DeviceInfo.Id.MEEBOOK_P6,
+                DeviceInfo.Id.MEEBOOK_S6,
                 DeviceInfo.Id.ONYX_C67,
                 DeviceInfo.Id.ONYX_MAGICBOOK,
                 DeviceInfo.Id.ONYX_MONTECRISTO3,
@@ -93,6 +94,7 @@ object EPDFactory {
                 DeviceInfo.Id.CREMA,
                 DeviceInfo.Id.CREMA_CARTA_G,
                 DeviceInfo.Id.HANVON_960,
+                DeviceInfo.Id.MOBISCRIBE_WAVE,
                 DeviceInfo.Id.ONYX_JDREAD,
                 DeviceInfo.Id.TOLINO,
                 DeviceInfo.Id.TOLINO_EPOS1,
@@ -112,6 +114,7 @@ object EPDFactory {
                     CremaEPDController()
                 }
 
+                DeviceInfo.Id.ONYX_C69HD,
                 DeviceInfo.Id.ONYX_DARWIN5,
                 DeviceInfo.Id.ONYX_DARWIN9,
                 DeviceInfo.Id.ONYX_EDISON,
@@ -131,7 +134,9 @@ object EPDFactory {
                 DeviceInfo.Id.ONYX_LIVINGSTONE3,
                 DeviceInfo.Id.ONYX_LOMONOSOV,
                 DeviceInfo.Id.ONYX_MAX,
+                DeviceInfo.Id.ONYX_MAX_LUMI,
                 DeviceInfo.Id.ONYX_MAX2_PRO,
+                DeviceInfo.Id.ONYX_MINI_C,
                 DeviceInfo.Id.ONYX_NOTE,
                 DeviceInfo.Id.ONYX_NOTE3,
                 DeviceInfo.Id.ONYX_NOTE4,
@@ -159,6 +164,7 @@ object EPDFactory {
                 DeviceInfo.Id.ONYX_PALMA2,
                 DeviceInfo.Id.ONYX_PALMA2_PRO,
                 DeviceInfo.Id.ONYX_POKE2,
+                DeviceInfo.Id.ONYX_POKE2_COLOR,
                 DeviceInfo.Id.ONYX_POKE3,
                 DeviceInfo.Id.ONYX_POKE4,
                 DeviceInfo.Id.ONYX_POKE5,
