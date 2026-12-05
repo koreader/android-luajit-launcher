@@ -21,6 +21,9 @@ import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import org.koreader.launcher.device.Device
 import org.koreader.launcher.dialog.LightDialog
 import org.koreader.launcher.extensions.*
@@ -48,7 +51,8 @@ class MainActivity : NativeActivity(), LuaInterface,
     // Device cutout - only used on API 28+
     private var topInsetHeight: Int = 0
 
-    // Fullscreen - only used on API levels 16-18
+    // Whether the system bars are hidden. Honoured on every API level:
+    // setFullscreenLayout() reads it, and onWindowFocusChanged() reapplies it.
     private var fullscreen: Boolean = true
 
     // Splashscreen is active
@@ -586,11 +590,7 @@ class MainActivity : NativeActivity(), LuaInterface,
     }
 
     override fun isFullscreen(): Boolean {
-        return if (Build.VERSION.SDK_INT == Build.VERSION_CODES.JELLY_BEAN_MR2) {
-            fullscreen
-        } else {
-            false
-        }
+        return fullscreen
     }
 
     override fun isPackageEnabled(pkg: String): Boolean {
@@ -702,9 +702,8 @@ class MainActivity : NativeActivity(), LuaInterface,
     }
 
     override fun setFullscreen(enabled: Boolean) {
-        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.JELLY_BEAN_MR2) {
-            fullscreen = enabled
-        }
+        fullscreen = enabled
+        runOnUiThread { setFullscreenLayout() }
     }
 
     override fun setIgnoreInput(enabled: Boolean) {
@@ -820,18 +819,53 @@ class MainActivity : NativeActivity(), LuaInterface,
         }
     }
 
-    @Suppress("DEPRECATION")
     private fun setFullscreenLayout() {
-        val decorView = window.decorView
-        when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT ->
-                decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or
-                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
-                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
-                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
-                    View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
-                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-            else -> decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LOW_PROFILE
+        // The activity's theme carries android:windowFullscreen, which keeps
+        // the status bar hidden however the insets controller is asked. The
+        // flag has to go as well, or the bars are "shown" and still covered.
+        @Suppress("DEPRECATION")
+        if (fullscreen) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+        }
+
+        // WindowInsetsControllerCompat does nothing at all below API 20 (its
+        // base implementation is empty), and this module still supports 18.
+        // There the flags are the only way -- and they are not ignored until
+        // Android 15, which is far above this branch.
+        if (Build.VERSION.SDK_INT < 20) {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = when {
+                !fullscreen -> 0
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT ->
+                    View.SYSTEM_UI_FLAG_FULLSCREEN or
+                        View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                        View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                        View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                        View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                else -> View.SYSTEM_UI_FLAG_LOW_PROFILE
+            }
+            return
+        }
+
+        // From API 20 up, the compat controller takes the modern route on 30+
+        // and sets the same flags below it.
+        WindowCompat.setDecorFitsSystemWindows(window, !fullscreen)
+        // Nullable in this version of androidx.core.
+        val controller = WindowCompat.getInsetsController(window, window.decorView) ?: return
+        if (fullscreen) {
+            controller.systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller.hide(WindowInsetsCompat.Type.systemBars())
+        } else {
+            // Dark icons: what is behind the bars is a page, and a page is
+            // white. Without this they are white on white and invisible.
+            // No-ops below API 23 and 26 respectively.
+            controller.isAppearanceLightStatusBars = true
+            controller.isAppearanceLightNavigationBars = true
+            controller.show(WindowInsetsCompat.Type.systemBars())
         }
     }
 
