@@ -16,6 +16,7 @@ import org.koreader.launcher.device.LightsInterface
 import org.koreader.launcher.device.epd.NGL4EPDController
 import org.koreader.launcher.device.epd.NookEmperorEPDController
 import org.koreader.launcher.device.epd.OnyxEPDController
+import org.koreader.launcher.device.epd.OnyxRK31XXEPDController
 import org.koreader.launcher.device.epd.RK3026EPDController
 import org.koreader.launcher.device.epd.RK3368EPDController
 import org.koreader.launcher.device.epd.LenovoSmartPaperEPDController
@@ -76,6 +77,7 @@ class TestActivity: AppCompatActivity() {
         epdMap["Nook GL4"] = NGL4EPDController()
         epdMap["Nook GL4 Plus"] = NookEmperorEPDController()
         epdMap["Onyx/Qualcomm"] = OnyxEPDController()
+        epdMap["Onyx RK31XX"] = OnyxRK31XXEPDController()
         epdMap["Rockchip RK3026"] = RK3026EPDController()
         epdMap["Rockchip RK3368"] = RK3368EPDController()
         epdMap["Rockchip RK3566"] = RK3566EPDController()
