@@ -11,6 +11,7 @@ import org.koreader.launcher.device.epd.TolinoEPDController
 import org.koreader.launcher.device.epd.RK3026EPDController
 import org.koreader.launcher.device.epd.RK3368EPDController
 import org.koreader.launcher.device.epd.OnyxEPDController
+import org.koreader.launcher.device.epd.OnyxRK31XXEPDController
 import org.koreader.launcher.device.epd.IflytekAiNoteX1EPDController
 import org.koreader.launcher.device.epd.OldTolinoEPDController
 import org.koreader.launcher.device.epd.NGL4EPDController
@@ -59,6 +60,12 @@ object EPDFactory {
                 -> {
                     logController("Rockchip RK3368")
                     RK3368EPDController()
+                }
+
+                DeviceInfo.Id.ONYX_LIVINGSTONE,
+                -> {
+                    logController("Onyx RK31XX")
+                    OnyxRK31XXEPDController()
                 }
 
                 DeviceInfo.Id.BOYUE_T65S,

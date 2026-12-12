@@ -110,6 +110,7 @@ object DeviceInfo {
         ONYX_LEAF,
         ONYX_LEAF2,
         ONYX_LEAF5C,
+        ONYX_LIVINGSTONE,
         ONYX_LIVINGSTONE3,
         ONYX_LOMONOSOV,
         ONYX_MAGICBOOK,
@@ -525,6 +526,10 @@ object DeviceInfo {
             // Onyx Boox Leaf 5c
             MANUFACTURER == "onyx" && DEVICE == "leaf5c"
             -> Id.ONYX_LEAF5C
+
+            // Onyx Boox Livingstone (2019, Android 4.4, RK3128)
+            MANUFACTURER == "onyx" && DEVICE == "livingstone"
+            -> Id.ONYX_LIVINGSTONE
 
             // Onyx Boox Livingstone3
             MANUFACTURER == "onyx" && DEVICE == "livingstone3"
