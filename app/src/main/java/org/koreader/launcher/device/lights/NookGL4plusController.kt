@@ -82,8 +82,8 @@ class NookGL4plusController : LightsInterface {
             Log.w(TAG, "warmth value out of range: $warmth")
             return
         }
-        // Never skip the first write: it seeds the value the service re-applies.
-        if (ctmModeAsserted && warmth == getWarmth(activity)) return
+        // A pending service request can still change the setting after this read.
+        if (ctmModeAsserted && warmth == currentWarmth && warmth == getWarmth(activity)) return
         Log.v(TAG, "Setting warmth to $warmth of $WARMTH_MAX")
         assertManualCtmMode(activity)
         setWarmthViaService(activity, warmth)

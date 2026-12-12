@@ -11,6 +11,7 @@ import android.widget.RelativeLayout
 import android.widget.SeekBar
 import android.widget.TextView
 import org.koreader.launcher.device.LightsInterface
+import org.koreader.launcher.device.lights.GenericController
 
 class LightDialog {
 
@@ -21,7 +22,7 @@ class LightDialog {
         private const val LIGHT_DIALOG_OK = 2
     }
 
-    var state = LIGHT_DIALOG_CLOSED
+    @Volatile var state = LIGHT_DIALOG_CLOSED
 
     fun show(
         activity: Activity,
@@ -35,6 +36,15 @@ class LightDialog {
         val hasWarmth = controller.hasWarmth()
         state = LIGHT_DIALOG_OPENED
         activity.runOnUiThread {
+            val initialBrightness = controller.getBrightness(activity)
+            val initialWarmth = if (hasWarmth) controller.getWarmth(activity) else null
+            // The generic controller's getter resolves system-controlled brightness to a number.
+            val initialWindowBrightness = if (controller is GenericController) {
+                activity.window.attributes.screenBrightness
+            } else null
+            var brightnessChanged = false
+            var warmthChanged = false
+
             val divider = View(activity)
             val titleText = TextView(activity)
             val dimText = TextView(activity)
@@ -50,12 +60,15 @@ class LightDialog {
             dimText.gravity = Gravity.CENTER_HORIZONTAL
             dimText.textSize = 18f
             dimSeekBar.max = controller.getMaxBrightness()
-            dimSeekBar.progress = controller.getBrightness(activity)
+            dimSeekBar.progress = initialBrightness
             dimSeekBar.setOnSeekBarChangeListener(object: SeekBar.OnSeekBarChangeListener {
                 override fun onStartTrackingTouch(p0: SeekBar?) {}
                 override fun onStopTrackingTouch(p0: SeekBar?) {}
-                override fun onProgressChanged(p0: SeekBar?, p1: Int, p2: Boolean) {
-                    controller.setBrightness(activity, p1)
+                override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                    if (fromUser) {
+                        brightnessChanged = true
+                        controller.setBrightness(activity, progress)
+                    }
                 }
             })
             val linearLayout = LinearLayout(activity)
@@ -69,19 +82,22 @@ class LightDialog {
             }
             linearLayout.addView(dimText)
             linearLayout.addView(dimSeekBar)
-            if (hasWarmth) {
+            if (initialWarmth != null) {
                 val warmthText = TextView(activity)
                 val warmthSeekBar = SeekBar(activity)
                 warmthText.text = warmth
                 warmthText.gravity = Gravity.CENTER_HORIZONTAL
                 warmthText.textSize = 18f
                 warmthSeekBar.max = controller.getMaxWarmth()
-                warmthSeekBar.progress = controller.getWarmth(activity)
+                warmthSeekBar.progress = initialWarmth
                 warmthSeekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                     override fun onStartTrackingTouch(p0: SeekBar?) {}
                     override fun onStopTrackingTouch(p0: SeekBar?) {}
-                    override fun onProgressChanged(p0: SeekBar?, p1: Int, p2: Boolean) {
-                        controller.setWarmth(activity, p1)
+                    override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                        if (fromUser) {
+                            warmthChanged = true
+                            controller.setWarmth(activity, progress)
+                        }
                     }
                 })
                 linearLayout.addView(warmthText)
@@ -95,7 +111,23 @@ class LightDialog {
                         _, _ -> state = LIGHT_DIALOG_OK
                 }
                 .setNegativeButton(cancelButton) {
-                        _, _ -> state = LIGHT_DIALOG_CANCEL
+                    _, _ ->
+                    try {
+                        if (brightnessChanged) {
+                            if (initialWindowBrightness != null) {
+                                val params = activity.window.attributes
+                                params.screenBrightness = initialWindowBrightness
+                                activity.window.attributes = params
+                            } else {
+                                controller.setBrightness(activity, initialBrightness)
+                            }
+                        }
+                        if (warmthChanged && initialWarmth != null) {
+                            controller.setWarmth(activity, initialWarmth)
+                        }
+                    } finally {
+                        state = LIGHT_DIALOG_CANCEL
+                    }
                 }
 
             val dialog: AlertDialog = builder.create()
