@@ -204,6 +204,7 @@ class TestActivity: AppCompatActivity() {
             epdMap[id]?.let { driver ->
                 when (id) {
                     "Freescale/NTX",
+                    "Onyx RK31XX",
                     "Onyx/Qualcomm",
                     "Nook GL4" -> {
                         val display = windowManager.defaultDisplay
@@ -212,6 +213,8 @@ class TestActivity: AppCompatActivity() {
                         when (id) {
                           "Freescale/NTX" ->
                             driver.setEpdMode(v, 34, 50, 0, 0, size.x, size.y, null)
+                          "Onyx RK31XX" ->
+                            driver.setEpdMode(v, driver.getWaveformFull(), 50, 0, 0, size.x, size.y, null)
                           "Nook GL4" ->
                             driver.setEpdMode(v, -2147483644, 50, 0, 0, size.x, size.y, null)
                           "Onyx/Qualcomm" ->
