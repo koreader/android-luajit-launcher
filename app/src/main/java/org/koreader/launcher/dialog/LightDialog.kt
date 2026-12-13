@@ -3,6 +3,7 @@ package org.koreader.launcher.dialog
 import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.Color
+import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -125,6 +126,8 @@ class LightDialog {
                         if (warmthChanged && initialWarmth != null) {
                             controller.setWarmth(activity, initialWarmth)
                         }
+                    } catch (e: Exception) {
+                        Log.e("LightDialog", "Failed to restore frontlight on cancel", e)
                     } finally {
                         state = LIGHT_DIALOG_CANCEL
                     }
