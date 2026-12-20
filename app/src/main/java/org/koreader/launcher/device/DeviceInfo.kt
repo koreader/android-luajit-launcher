@@ -811,10 +811,8 @@ object DeviceInfo {
         }
 
         // reports ACONFIGURATION_TOUCHSCREEN_NOTOUCH despite having a touchscreen
-        QUIRK_BROKEN_TOUCH_REPORT = when (ID) {
-            Id.MOBISCRIBE_WAVE,
-            -> true else -> false
-        }
+        QUIRK_BROKEN_TOUCH_REPORT = ID == Id.MOBISCRIBE_WAVE ||
+            PRODUCT == "rm07b" // iReader Ocean 2
 
         // need wakelocks
         QUIRK_NEEDS_WAKELOCKS = when (ID) {
