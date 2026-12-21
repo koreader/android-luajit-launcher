@@ -178,6 +178,7 @@ object DeviceInfo {
         TOLINO_VISION5,
         TOLINO_VISION6,
         TOPJOY_E602,
+        VIWOODS_AIPAPER_READER,
         XIAOMI_READER,
     }
 
@@ -800,6 +801,10 @@ object DeviceInfo {
             // Topjoy
 	        MANUFACTURER == "topjoy" && MODEL == "e602"
 	        -> Id.TOPJOY_E602
+
+            // Viwoods AiPaper Reader
+            MANUFACTURER == "viwoods" && MODEL == "aipaper reader"
+            -> Id.VIWOODS_AIPAPER_READER
 
             // Xiaomi
             MANUFACTURER == "xiaomi" && BRAND == "xiaomi" && MODEL == "xiaomi_reader" && DEVICE == "rk3566_eink" && HARDWARE == "rk30board"
