@@ -69,6 +69,7 @@ object DeviceInfo {
         INKBOOKFOCUS,
         INKBOOKFOCUS_PLUS,
         INKPALM_PLUS,
+        IREADER_OCEAN2,
         JDREAD,
         LENOVO_SMARTPAPER,
         LINFINY_ENOTE,
@@ -350,6 +351,10 @@ object DeviceInfo {
             // InkPalm Plus
             MANUFACTURER == STR_ROCKCHIP && MODEL == "inkpalmplus"
             -> Id.INKPALM_PLUS
+
+            // iReader Ocean 2
+            PRODUCT == "rm07b"
+            -> Id.IREADER_OCEAN2
 
             // JDRead1
             MANUFACTURER == "onyx" && MODEL == "jdread"
@@ -811,8 +816,11 @@ object DeviceInfo {
         }
 
         // reports ACONFIGURATION_TOUCHSCREEN_NOTOUCH despite having a touchscreen
-        QUIRK_BROKEN_TOUCH_REPORT = ID == Id.MOBISCRIBE_WAVE ||
-            PRODUCT == "rm07b" // iReader Ocean 2
+        QUIRK_BROKEN_TOUCH_REPORT = when (ID) {
+            Id.IREADER_OCEAN2,
+            Id.MOBISCRIBE_WAVE,
+            -> true else -> false
+        }
 
         // need wakelocks
         QUIRK_NEEDS_WAKELOCKS = when (ID) {
