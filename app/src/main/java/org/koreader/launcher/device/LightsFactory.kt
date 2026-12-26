@@ -25,6 +25,7 @@ object LightsFactory {
                 DeviceInfo.Id.ONYX_GO6,
                 DeviceInfo.Id.ONYX_GO6GEN2,
                 DeviceInfo.Id.ONYX_GO7GEN2,
+                DeviceInfo.Id.ONYX_KON_TIKI3,
                 DeviceInfo.Id.ONYX_LEAF,
                 DeviceInfo.Id.ONYX_LEAF5C,
                 DeviceInfo.Id.ONYX_NOTE_AIR_3,

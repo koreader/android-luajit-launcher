@@ -3,9 +3,11 @@
 package org.koreader.launcher.device.lights
 
 import android.app.Activity
+import android.content.Context
+import android.os.Build
 import android.util.Log
 import org.koreader.launcher.device.LightsInterface
-import android.content.Context
+import org.lsposed.hiddenapibypass.HiddenApiBypass
 import java.lang.Class.forName
 import java.lang.reflect.Method
 
@@ -93,9 +95,20 @@ object FrontLightAdb {
     }
 
     private fun getMethod(name: String, vararg parameterTypes: Class<*>): Method? {
+        val controller = flController ?: return null
         return try {
-            flController?.getMethod(name, *parameterTypes)
+            try {
+                controller.getMethod(name, *parameterTypes)
+            } catch (e: NoSuchMethodException) {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) throw e
+                // Android 9+ reports blocked non-SDK methods as missing.
+                // Resolve each Onyx method without changing the system policy.
+                HiddenApiBypass.getDeclaredMethod(controller, name, *parameterTypes)
+            }
         } catch (e: Exception) {
+            Log.w(TAG, "$e")
+            null
+        } catch (e: LinkageError) {
             Log.w(TAG, "$e")
             null
         }
