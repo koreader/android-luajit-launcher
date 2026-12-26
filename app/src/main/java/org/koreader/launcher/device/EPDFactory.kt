@@ -135,6 +135,7 @@ object EPDFactory {
                 DeviceInfo.Id.ONYX_GO7,
                 DeviceInfo.Id.ONYX_GO7GEN2,
                 DeviceInfo.Id.ONYX_KON_TIKI2,
+                DeviceInfo.Id.ONYX_KON_TIKI3,
                 DeviceInfo.Id.ONYX_LEAF,
                 DeviceInfo.Id.ONYX_LEAF2,
                 DeviceInfo.Id.ONYX_LEAF5C,
