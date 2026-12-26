@@ -108,6 +108,7 @@ object DeviceInfo {
         ONYX_GO7GEN2,
         ONYX_JDREAD,
         ONYX_KON_TIKI2,
+        ONYX_KON_TIKI3,
         ONYX_LEAF,
         ONYX_LEAF2,
         ONYX_LEAF5C,
@@ -517,6 +518,10 @@ object DeviceInfo {
             // Onyx Kon-Tiki 2
             MANUFACTURER == "onyx" && PRODUCT == "kon_tiki2" && DEVICE == "kon_tiki2"
             -> Id.ONYX_KON_TIKI2
+
+            // Onyx Kon-Tiki 3
+            MANUFACTURER == "onyx" && PRODUCT == "kon_tiki3" && DEVICE == "kon_tiki3"
+            -> Id.ONYX_KON_TIKI3
 
             // Onyx Leaf
             MANUFACTURER == "onyx" && PRODUCT == "leaf" && DEVICE == "leaf"

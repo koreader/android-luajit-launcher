@@ -181,7 +181,7 @@ class TestActivity: AppCompatActivity() {
             }
 
             if (id == "Onyx ADB (lights)") {
-                val tooltipText = "For $id, please see the wiki to enable additional permissions:\n" +
+                val tooltipText = "If $id does not work, see the wiki for additional permissions:\n" +
                     "https://github.com/koreader/koreader/wiki/Android-tips-and-tricks#adb-stuff"
                 ToolTip.showTooltip(binding.root, tooltipText, this)
                 Log.i(tag, tooltipText)
