@@ -20,6 +20,7 @@ object LightsFactory {
                     LenovoSmartPaperLightsController()
                 }
                 DeviceInfo.Id.ONYX_GALILEO2,
+                DeviceInfo.Id.ONYX_GALILEO3,
                 DeviceInfo.Id.ONYX_GO_103_2,
                 DeviceInfo.Id.ONYX_GO_COLOR7,
                 DeviceInfo.Id.ONYX_GO6,
@@ -40,6 +41,7 @@ object LightsFactory {
                 DeviceInfo.Id.ONYX_POKE5,
                 DeviceInfo.Id.ONYX_POKE5S,
                 DeviceInfo.Id.ONYX_POKE6,
+                DeviceInfo.Id.ONYX_TAB_MINI_C,
                 DeviceInfo.Id.ONYX_TAB_ULTRA_C,
                 DeviceInfo.Id.ONYX_TAB_ULTRA_C_PRO,
                 DeviceInfo.Id.ONYX_TAB_X_C,
@@ -123,6 +125,7 @@ object LightsFactory {
                 }
                 DeviceInfo.Id.CREMA_0660L,
                 DeviceInfo.Id.HISENSE_TOUCH_LITE,
+                DeviceInfo.Id.MEEBOOK_E6,
                 DeviceInfo.Id.MEEBOOK_S6,
                 DeviceInfo.Id.TOLINO_PAGE2,
                 -> {
