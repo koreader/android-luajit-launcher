@@ -73,6 +73,7 @@ object DeviceInfo {
         JDREAD,
         LENOVO_SMARTPAPER,
         LINFINY_ENOTE,
+        MEEBOOK_E6,
         MEEBOOK_M103,
         MEEBOOK_M6,
         MEEBOOK_M6C,
@@ -99,6 +100,7 @@ object DeviceInfo {
         ONYX_FARADAY2,
         ONYX_FAUST3,
         ONYX_GALILEO2,
+        ONYX_GALILEO3,
         ONYX_GO_103,
         ONYX_GO_103_2,
         ONYX_GO_COLOR7,
@@ -157,6 +159,7 @@ object DeviceInfo {
         ONYX_POKE4LITE,
         ONYX_POKE_PRO,
         ONYX_ROBINSON_CRUSOE2,
+        ONYX_TAB_MINI_C,
         ONYX_TAB_ULTRA,
         ONYX_TAB_ULTRA_C,
         ONYX_TAB_ULTRA_C_PRO,
@@ -369,6 +372,10 @@ object DeviceInfo {
             MANUFACTURER == "linfiny" && MODEL == "ent-13t1"
             -> Id.LINFINY_ENOTE
 
+            // Meebook E6
+            MANUFACTURER == "haoqing" && MODEL == "e6"
+            -> Id.MEEBOOK_E6
+
             // Meebook M103
             MANUFACTURER == "haoqing" && MODEL == "m103"
             -> Id.MEEBOOK_M103
@@ -482,6 +489,10 @@ object DeviceInfo {
             // Onyx Boox Galileo 2
             BRAND == "onyx" && MODEL == "galileo2"
             -> Id.ONYX_GALILEO2
+
+            // Onyx Boox Galileo 3
+            BRAND == "onyx" && MODEL == "galileo3"
+            -> Id.ONYX_GALILEO3
 
             // Onyx Boox Go 10.3
             BRAND == "onyx" && MODEL == "go103"
@@ -717,6 +728,10 @@ object DeviceInfo {
             MANUFACTURER == "onyx" && PRODUCT == "mc_kepler_r2" && DEVICE == "mc_kepler_r2"
             -> Id.ONYX_ROBINSON_CRUSOE2
 
+            // nyx BOOX Tab Mini C
+            MANUFACTURER == "onyx" && MODEL == "tabminic"
+            -> Id.ONYX_TAB_MINI_C
+
             // Onyx Tab Ultra
             MANUFACTURER == "onyx" && MODEL == "tabultra"
             -> Id.ONYX_TAB_ULTRA
@@ -865,6 +880,7 @@ object DeviceInfo {
             Id.ONYX_NOTE_AIR_5C,
             Id.ONYX_PALMA2_PRO,
             Id.ONYX_POKE2_COLOR,
+            Id.ONYX_TAB_MINI_C,
             Id.ONYX_TAB_ULTRA_C,
             Id.ONYX_TAB_ULTRA_C_PRO,
             Id.ONYX_TAB_X_C,
