@@ -47,6 +47,15 @@ class TolinoEPDController : NTXEPDController(), EPDInterface {
         return EINK_WAVEFORM_DELAY
     }
 
+    // GLR16 is designed for a white background and can flash in night mode, so use a non-flashing GC16 for both.
+    override fun getWaveformFullUiNight(): Int {
+        return getWaveformPartial()
+    }
+
+    override fun getWaveformPartialUiNight(): Int {
+        return getWaveformPartial()
+    }
+
     override fun needsView(): Boolean {
         return true
     }

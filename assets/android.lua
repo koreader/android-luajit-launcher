@@ -2477,12 +2477,13 @@ local function run(android_app_state)
                 "()Ljava/lang/String;"
             )
 
-            local full, partial, full_ui, partial_ui, fast, delay, delay_ui, delay_fast = string.match(
+            local full, partial, full_ui, partial_ui, fast, delay, delay_ui, delay_fast, full_ui_night, partial_ui_night = string.match(
                 jni:to_string(constants),
-                "(.*);(.*);(.*);(.*);(.*);(.*);(.*);(.*)"
+                "(.*);(.*);(.*);(.*);(.*);(.*);(.*);(.*);(.*);(.*)"
             )
             return tonumber(full), tonumber(partial), tonumber(full_ui), tonumber(partial_ui),
-                tonumber(fast), tonumber(delay), tonumber(delay_ui), tonumber(delay_fast)
+                tonumber(fast), tonumber(delay), tonumber(delay_ui), tonumber(delay_fast),
+                tonumber(full_ui_night), tonumber(partial_ui_night)
 
         end)
     end
