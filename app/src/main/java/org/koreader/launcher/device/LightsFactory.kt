@@ -115,6 +115,7 @@ object LightsFactory {
                 DeviceInfo.Id.MEEBOOK_P6,
                 DeviceInfo.Id.NOOK_GLPLUS,
                 DeviceInfo.Id.RIDI_PAPER_3,
+                DeviceInfo.Id.RIDI_PAPER_PRO,
                 DeviceInfo.Id.TOLINO_EPOS1,
                 DeviceInfo.Id.TOLINO_SHINE3,
                 DeviceInfo.Id.TOLINO_VISION4,
