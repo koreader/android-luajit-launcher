@@ -103,6 +103,7 @@ object EPDFactory {
                 DeviceInfo.Id.HANVON_960,
                 DeviceInfo.Id.MOBISCRIBE_WAVE,
                 DeviceInfo.Id.ONYX_JDREAD,
+                DeviceInfo.Id.RIDI_PAPER_PRO,
                 DeviceInfo.Id.TOLINO,
                 DeviceInfo.Id.TOLINO_EPOS1,
                 DeviceInfo.Id.TOLINO_EPOS2,

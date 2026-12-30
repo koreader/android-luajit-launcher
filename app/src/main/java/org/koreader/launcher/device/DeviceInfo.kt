@@ -167,6 +167,7 @@ object DeviceInfo {
         ONYX_VASCO_GAMA4,
         PUBU_PUBOOK,
         RIDI_PAPER_3,
+        RIDI_PAPER_PRO,
         SONY_CP1,
         SONY_RP1,
         STORYTEL_READER2,
@@ -759,6 +760,10 @@ object DeviceInfo {
             // Ridi Paper 3
             BRAND == "ridi" && MODEL == "ridipaper" && PRODUCT == "rp1"
             -> Id.RIDI_PAPER_3
+
+            // RIDIBOOKS PAPER PRO
+            BRAND == "ridibooks" && PRODUCT == "rbpp1"
+            -> Id.RIDI_PAPER_PRO
 
             // Sony DPT-CP1
             MANUFACTURER == "sony" && MODEL == "dpt-cp1"
