@@ -34,7 +34,6 @@ object EPDFactory {
                 DeviceInfo.Id.INKBOOK,
                 DeviceInfo.Id.INKBOOKFOCUS,
                 DeviceInfo.Id.MEEBOOK_P6,
-                DeviceInfo.Id.MEEBOOK_S6,
                 DeviceInfo.Id.ONYX_C67,
                 DeviceInfo.Id.ONYX_MAGICBOOK,
                 DeviceInfo.Id.ONYX_MONTECRISTO3,
