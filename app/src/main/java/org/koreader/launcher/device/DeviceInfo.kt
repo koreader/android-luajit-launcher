@@ -59,6 +59,7 @@ object DeviceInfo {
         ENERGY,
         FIDIBOOK,
         HANVON_960,
+        HANVON_N10,
         HISENSE_TOUCH_LITE,
         HYREAD_GAZE_NOTE,
         HYREAD_GAZE_NOTE_CC,
@@ -313,6 +314,10 @@ object DeviceInfo {
             // Hanvon 960
             BRAND == "freescale" && PRODUCT == "evk_6sl_eink"
             -> Id.HANVON_960
+
+            // Hanvon N10 (RK3576)
+            MANUFACTURER == "hanvon" && MODEL == "n10"
+            -> Id.HANVON_N10
 
             // Hisense Touch Lite
             BRAND == "hisense" && MODEL == "hitv205n"
@@ -856,6 +861,7 @@ object DeviceInfo {
         // Android devices without lights, or whose lights cannot be controlled by any available driver
         QUIRK_NO_LIGHTS = when (ID) {
             Id.LINFINY_ENOTE,
+            Id.HANVON_N10,
             Id.MOAAN_MIX7,    // has lights, but they are controllable only via system settings
             Id.MOAAN_W7,
             Id.ONYX_MAX,
