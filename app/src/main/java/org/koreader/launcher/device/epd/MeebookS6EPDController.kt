@@ -65,25 +65,11 @@ class MeebookS6EPDController : EPDInterface {
         val api = legacyApi
 
         if (api == null) {
-            Log.w(
-                TAG,
-                String.format(
-                    Locale.US,
-                    "Meebook S6: dropping refresh epdMode=%s mode=%d (%s): legacy API unavailable",
-                    epdMode, mode, modeName,
-                ),
-            )
+            Log.w(TAG, "Meebook S6: dropping refresh epdMode=$epdMode mode=$mode ($modeName): legacy API unavailable")
             return
         }
 
-        Log.v(
-            TAG,
-            String.format(
-                Locale.US,
-                "Meebook S6: requesting %s (mode=%d, epdMode=%s)",
-                modeName, mode, epdMode,
-            ),
-        )
+        Log.v(TAG, "Meebook S6: requesting $modeName (mode=$mode, epdMode=$epdMode)")
         invokeRequest(api, targetView, modeName)
     }
 
@@ -106,8 +92,6 @@ class MeebookS6EPDController : EPDInterface {
         else -> "EPD_FULL"
     }
 
-    // Объединяем catch-блоки для снижения Cyclomatic Complexity,
-    // сохраняя корректное извлечение причины для InvocationTargetException.
     private fun invokeRequest(api: LegacyApi, targetView: View, modeName: String) {
         try {
             val constant = api.enumClass.enumConstants?.find { it.name == modeName }
@@ -119,9 +103,12 @@ class MeebookS6EPDController : EPDInterface {
 
             api.method.invoke(targetView, constant, true)
             Log.v(TAG, "Meebook S6: requestEpdMode($modeName) returned")
-        } catch (e: Throwable) {
+        } catch (e: Exception) {
             val cause = if (e is InvocationTargetException) e.cause ?: e else e
             Log.e(TAG, "Meebook S6: requestEpdMode($modeName) failed", cause)
+        } catch (e: LinkageError) {
+            // LinkageError can occur with reflection on Android; log but don't crash
+            Log.e(TAG, "Meebook S6: requestEpdMode($modeName) failed with LinkageError", e)
         }
     }
 
@@ -150,8 +137,10 @@ class MeebookS6EPDController : EPDInterface {
                     ?.joinToString { it.name } ?: "none"
                 Log.i(TAG, "Meebook S6: resolved View\$EINK_MODE [$constants]")
                 LegacyApi(enumClass, method)
-            } catch (e: Throwable) {
-                // Объединяем Exception и LinkageError в один блок для Codacy
+            } catch (e: Exception) {
+                Log.w(TAG, "Meebook S6: cannot resolve legacy Rockchip EPD API", e)
+                null
+            } catch (e: LinkageError) {
                 Log.w(TAG, "Meebook S6: cannot resolve legacy Rockchip EPD API", e)
                 null
             }
