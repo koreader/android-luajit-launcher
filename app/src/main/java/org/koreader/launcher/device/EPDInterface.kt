@@ -15,6 +15,8 @@ interface EPDInterface {
     fun getWaveformDelay(): Int
     fun getWaveformDelayUi(): Int
     fun getWaveformDelayFast(): Int
+    fun getWaveformFullUiNight(): Int = getWaveformFullUi()
+    fun getWaveformPartialUiNight(): Int = getWaveformPartialUi()
 
     fun needsView(): Boolean
 
