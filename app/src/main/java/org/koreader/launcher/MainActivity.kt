@@ -793,6 +793,155 @@ class MainActivity : NativeActivity(), LuaInterface,
         }
     }
 
+    /*---------------------------------------------------------------
+     *                    system (IME) text input                    *
+     *--------------------------------------------------------------*/
+
+    // State shared with the Lua side. Lua runs on its own native thread, so
+    // these fields are volatile and only touched from there or from the UI
+    // thread through runOnUiThread().
+
+    @Volatile private var imeText: String = ""
+    @Volatile private var imeTextChanged: Boolean = false
+    @Volatile private var imeOpen: Boolean = false
+    @Volatile private var imeClosed: Boolean = false
+
+    private var imeDialog: android.app.Dialog? = null
+    private var imeEditText: android.widget.EditText? = null
+
+    /**
+     * Show the system input method (IME) to let the user type into KOReader's
+     * own text widget. The EditText used as the IME target is invisible and
+     * placed at the top of the screen, KOReader keeps drawing the actual text.
+     *
+     * @param initial text the field currently contains
+     * @param hint placeholder shown when the text is empty
+     * @param multiline 1 to allow newlines, 0 for a single line
+     */
+    fun showSystemKeyboard(initial: String, hint: String, multiline: Int): Boolean {
+        runOnUiThread {
+            hideSystemKeyboardNow()
+            imeText = initial
+            imeTextChanged = false
+            imeClosed = false
+            imeOpen = true
+
+            val edit = android.widget.EditText(this)
+            edit.setText(initial)
+            if (hint.isNotEmpty()) {
+                edit.hint = hint
+            }
+            edit.inputType = if (multiline != 0) {
+                android.text.InputType.TYPE_CLASS_TEXT or
+                    android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
+            } else {
+                android.text.InputType.TYPE_CLASS_TEXT
+            }
+            edit.isSingleLine = multiline == 0
+            edit.imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN or
+                (if (multiline != 0) android.view.inputmethod.EditorInfo.IME_ACTION_NONE
+                 else android.view.inputmethod.EditorInfo.IME_ACTION_DONE)
+            // The widget is only an IME target: keep it out of sight.
+            edit.setTextColor(0x00000000)
+            edit.setBackgroundColor(0x00000000)
+            edit.isCursorVisible = false
+            edit.addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                override fun afterTextChanged(s: android.text.Editable?) {
+                    imeText = s?.toString() ?: ""
+                    imeTextChanged = true
+                }
+            })
+            edit.setOnEditorActionListener { _, actionId, event ->
+                if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE ||
+                    (event != null && event.keyCode == android.view.KeyEvent.KEYCODE_ENTER)) {
+                    hideSystemKeyboardNow()
+                    true
+                } else {
+                    false
+                }
+            }
+
+            val dialog = android.app.Dialog(this)
+            dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+            dialog.setContentView(edit)
+            dialog.setCanceledOnTouchOutside(false)
+            dialog.setOnDismissListener {
+                imeOpen = false
+                imeClosed = true
+                imeDialog = null
+                imeEditText = null
+            }
+            val lp = dialog.window?.attributes
+            if (lp != null) {
+                lp.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                lp.height = 1
+                lp.gravity = android.view.Gravity.TOP
+                lp.dimAmount = 0f
+                lp.flags = lp.flags or
+                    android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+            }
+            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+            dialog.window?.setSoftInputMode(
+                android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE or
+                android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
+            dialog.show()
+            edit.requestFocus()
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+            imm.showSoftInput(edit, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT)
+
+            imeDialog = dialog
+            imeEditText = edit
+        }
+        return true
+    }
+
+    /** Current text of the IME target, to be mirrored by KOReader. */
+    fun getSystemKeyboardText(): String {
+        return imeText
+    }
+
+    /** Returns true once per change made through the IME (and resets the flag). */
+    fun hasSystemKeyboardChanged(): Boolean {
+        if (!imeTextChanged) {
+            return false
+        }
+        imeTextChanged = false
+        return true
+    }
+
+    /** True while the IME target is alive (i.e. the system keyboard is up). */
+    fun isSystemKeyboardOpen(): Boolean {
+        return imeOpen
+    }
+
+    /** True once the user dismissed the IME target, and until a new one is shown. */
+    fun hasSystemKeyboardClosed(): Boolean {
+        return imeClosed
+    }
+
+    /** Tear down the IME target and hide the system keyboard. */
+    fun hideSystemKeyboard() {
+        runOnUiThread { hideSystemKeyboardNow() }
+    }
+
+    private fun hideSystemKeyboardNow() {
+        val edit = imeEditText
+        if (edit != null) {
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+            imm.hideSoftInputFromWindow(edit.windowToken, 0)
+        }
+        imeEditText = null
+        val dialog = imeDialog
+        imeDialog = null
+        if (dialog != null) {
+            dialog.dismiss()
+        }
+        imeOpen = false
+        imeTextChanged = false
+    }
+
     @Suppress("NewApi")
     private fun hasMandatoryPermissions(): Boolean {
         return if (MainApp.isAtLeastApi(Build.VERSION_CODES.R)) {

@@ -2111,6 +2111,76 @@ local function run(android_app_state)
         end)
     end
 
+    -- System (IME) text input, used instead of KOReader's own virtual keyboard.
+    android.showSystemKeyboard = function(initial, hint, multiline)
+        return JNI:context(android.app.activity.vm, function(jni)
+            local j_initial = jni.env[0].NewStringUTF(jni.env, initial or "")
+            local j_hint = jni.env[0].NewStringUTF(jni.env, hint or "")
+            local ok = jni:callBooleanMethod(
+                android.app.activity.clazz,
+                "showSystemKeyboard",
+                "(Ljava/lang/String;Ljava/lang/String;I)Z",
+                j_initial, j_hint, ffi.new("int32_t", multiline and 1 or 0)
+            )
+            jni.env[0].DeleteLocalRef(jni.env, j_initial)
+            jni.env[0].DeleteLocalRef(jni.env, j_hint)
+            return ok
+        end)
+    end
+
+    android.getSystemKeyboardText = function()
+        return JNI:context(android.app.activity.vm, function(jni)
+            local text = jni:callObjectMethod(
+                android.app.activity.clazz,
+                "getSystemKeyboardText",
+                "()Ljava/lang/String;"
+            )
+            if text ~= nil then
+                return jni:to_string(text)
+            end
+        end)
+    end
+
+    android.hasSystemKeyboardChanged = function()
+        return JNI:context(android.app.activity.vm, function(jni)
+            return jni:callBooleanMethod(
+                android.app.activity.clazz,
+                "hasSystemKeyboardChanged",
+                "()Z"
+            )
+        end)
+    end
+
+    android.isSystemKeyboardOpen = function()
+        return JNI:context(android.app.activity.vm, function(jni)
+            return jni:callBooleanMethod(
+                android.app.activity.clazz,
+                "isSystemKeyboardOpen",
+                "()Z"
+            )
+        end)
+    end
+
+    android.hasSystemKeyboardClosed = function()
+        return JNI:context(android.app.activity.vm, function(jni)
+            return jni:callBooleanMethod(
+                android.app.activity.clazz,
+                "hasSystemKeyboardClosed",
+                "()Z"
+            )
+        end)
+    end
+
+    android.hideSystemKeyboard = function()
+        JNI:context(android.app.activity.vm, function(jni)
+            jni:callVoidMethod(
+                android.app.activity.clazz,
+                "hideSystemKeyboard",
+                "()V"
+            )
+        end)
+    end
+
     android.getScreenBrightness = function()
         return JNI:context(android.app.activity.vm, function(jni)
             return jni:callIntMethod(
