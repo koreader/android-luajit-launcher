@@ -6,6 +6,7 @@ package org.koreader.launcher.device
 import android.util.Log
 import org.koreader.launcher.device.epd.CremaEPDController
 import org.koreader.launcher.device.epd.LenovoSmartPaperEPDController
+import org.koreader.launcher.device.epd.MeebookS6EPDController
 import org.koreader.launcher.device.epd.NookEPDController
 import org.koreader.launcher.device.epd.TolinoEPDController
 import org.koreader.launcher.device.epd.RK3026EPDController
@@ -42,6 +43,12 @@ object EPDFactory {
                 -> {
                     logController("Rockchip RK3026")
                     RK3026EPDController()
+                }
+
+                DeviceInfo.Id.MEEBOOK_S6,
+                -> {
+                    logController("Meebook S6 (RK3326)")
+                    MeebookS6EPDController()
                 }
 
                 DeviceInfo.Id.BOYUE_C64P,
