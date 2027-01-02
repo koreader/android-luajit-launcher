@@ -19,6 +19,7 @@ import org.koreader.launcher.device.epd.NGL4EPDController
 import org.koreader.launcher.device.epd.NookEmperorEPDController
 import org.koreader.launcher.device.epd.RK3566EPDController
 import org.koreader.launcher.device.epd.SunxiEPDController
+import org.koreader.launcher.device.epd.ViwoodsEPDController
 
 import java.util.*
 
@@ -246,6 +247,12 @@ object EPDFactory {
                 -> {
                     logController("Allwinner/Sunxi")
                     SunxiEPDController()
+                }
+
+                DeviceInfo.Id.VIWOODS_AIPAPER_READER,
+                -> {
+                    logController("Viwoods")
+                    ViwoodsEPDController()
                 }
 
                 else -> {
