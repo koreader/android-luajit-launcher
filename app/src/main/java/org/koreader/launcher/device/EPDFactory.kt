@@ -202,6 +202,7 @@ object EPDFactory {
                     OldTolinoEPDController()
                 }
 
+                DeviceInfo.Id.HANVON_N10,
                 DeviceInfo.Id.HYREAD_GAZE_NOTE_CC,
                 DeviceInfo.Id.HYREAD_MINI6,
                 DeviceInfo.Id.IFLYTEK_R3,
